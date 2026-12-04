@@ -8,23 +8,35 @@ import net.fabricmc.api.ClientModInitializer;
 
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLevelEvents;
 
+import java.util.List;
+import java.util.Random;
+
 public class DeadBindClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
 		// when world is entered
 		ClientLevelEvents.AFTER_CLIENT_LEVEL_CHANGE.register((client, level) -> {
-			// getting client instance
-			Minecraft hackcraft = Minecraft.getInstance();
-			// getting jumpkey
-			KeyMapping jumpK = hackcraft.options.keyJump;
+			// list of all the keys we will possibly disable
+			List<KeyMapping> allKeys = List.of(
+				client.options.keyJump,
+				client.options.keyAttack,
+				client.options.keyUse,
+				client.options.keySprint,
+				client.options.keyShift
+			);
+
+			Random random = new Random();
+			int randomIndex = random.nextInt(allKeys.size());
+			KeyMapping key = allKeys.get(randomIndex);
 			// setting jumpkey to unbound key
-			jumpK.setKey(InputConstants.UNKNOWN);
+			key.setKey(InputConstants.UNKNOWN);
 
 			// added function to actually apply the mapping correctly
-
 			KeyMapping.resetMapping();
 
-			jumpK.setDown(false);
+			key.setDown(false);
+
+			System.out.println("key used: " + key.getName());
 		});
 	}
 
