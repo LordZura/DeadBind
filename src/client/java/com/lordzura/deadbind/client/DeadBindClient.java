@@ -19,6 +19,12 @@ public class DeadBindClient implements ClientModInitializer {
 			KeyMapping jumpK = hackcraft.options.keyJump;
 			// setting jumpkey to unbound key
 			jumpK.setKey(InputConstants.UNKNOWN);
+
+			// added function to actually apply the mapping correctly
+
+			KeyMapping.resetMapping();
+
+			jumpK.setDown(false);
 		});
 	}
 
