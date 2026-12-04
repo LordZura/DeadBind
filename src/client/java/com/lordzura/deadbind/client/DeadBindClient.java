@@ -7,6 +7,7 @@ import net.minecraft.client.KeyMapping;
 import net.fabricmc.api.ClientModInitializer;
 
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLevelEvents;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 
 import java.util.List;
 import java.util.Random;
@@ -14,6 +15,7 @@ import java.util.Random;
 public class DeadBindClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
+		private KeyMapping key;
 		// when world is entered
 		ClientLevelEvents.AFTER_CLIENT_LEVEL_CHANGE.register((client, level) -> {
 			// list of all the keys we will possibly disable
@@ -27,7 +29,7 @@ public class DeadBindClient implements ClientModInitializer {
 
 			Random random = new Random();
 			int randomIndex = random.nextInt(allKeys.size());
-			KeyMapping key = allKeys.get(randomIndex);
+			key = allKeys.get(randomIndex);
 			// setting jumpkey to unbound key
 			key.setKey(InputConstants.UNKNOWN);
 
@@ -35,9 +37,18 @@ public class DeadBindClient implements ClientModInitializer {
 			KeyMapping.resetMapping();
 
 			key.setDown(false);
-
-			System.out.println("key used: " + key.getName());
 		});
+
+		ClientTickEvents.START_CLIENT_TICK.register(client -> {
+			if (key == null)
+				return
+
+			if (!key.isUnbound()){
+				key.setKey(InputConstants.UNKNOWN);
+				KeyMapping.resetMapping();
+				key.setDown(false);
+			}
+		})
 	}
 
 }
