@@ -6,12 +6,13 @@ import net.minecraft.client.KeyMapping;
 
 import net.fabricmc.api.ClientModInitializer;
 
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLevelEvents;
 
 public class DeadBindClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
-		ClientLifecycleEvents.CLIENT_STARTED.register(client -> {
+		// when world is entered
+		ClientLevelEvents.AFTER_CLIENT_LEVEL_CHANGE.register((client, level) -> {
 			// getting client instance
 			Minecraft hackcraft = Minecraft.getInstance();
 			// getting jumpkey
