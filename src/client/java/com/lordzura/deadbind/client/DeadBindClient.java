@@ -41,14 +41,14 @@ public class DeadBindClient implements ClientModInitializer {
 
 		ClientTickEvents.START_CLIENT_TICK.register(client -> {
 			if (key == null)
-				return
+				return;
 
 			if (!key.isUnbound()){
 				key.setKey(InputConstants.UNKNOWN);
 				KeyMapping.resetMapping();
 				key.setDown(false);
 			}
-		})
+		});
 	}
 
 }
