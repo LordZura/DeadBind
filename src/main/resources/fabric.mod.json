@@ -1,0 +1,29 @@
+{
+	"schemaVersion": 1,
+	"id": "deadbind",
+	"version": "${version}",
+	"name": "DeadBind",
+	"description": "A Fabric mod for Minecraft 26.2.",
+	"authors": [
+		"LordZura"
+	],
+	"contact": {
+		"sources": "https://github.com/LordZura/DeadBind"
+	},
+	"icon": "assets/deadbind/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.lordzura.deadbind.DeadBind"
+		],
+		"client": [
+			"com.lordzura.deadbind.client.DeadBindClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.2",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
