@@ -39,11 +39,15 @@ public class DeadBindClient implements ClientModInitializer {
 			key.setDown(false);
 		});
 
+		// checking every tick
 		ClientTickEvents.START_CLIENT_TICK.register(client -> {
+			// check if key exists yet
 			if (key == null)
 				return;
 
+			// if key is anything else than unbound, set it back to unbound.
 			if (!key.isUnbound()){
+				// same logic as above.
 				key.setKey(InputConstants.UNKNOWN);
 				KeyMapping.resetMapping();
 				key.setDown(false);
