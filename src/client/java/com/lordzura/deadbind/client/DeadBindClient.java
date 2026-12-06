@@ -13,6 +13,8 @@ import net.minecraft.client.player.LocalPlayer;
 
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+
 import java.util.List;
 import java.util.Random;
 
@@ -91,7 +93,7 @@ public class DeadBindClient implements ClientModInitializer {
 		int randomIndex = random.nextInt(allKeys.size());
 		key = allKeys.get(randomIndex);
 		// save the assigned state of the key
-		originalKey = key.getKey();
+		originalKey = KeyMappingHelper.getBoundKeyOf(key);
 		// setting jumpkey to unbound key
 		key.setKey(InputConstants.UNKNOWN);
 
