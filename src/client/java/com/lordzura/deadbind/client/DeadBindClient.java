@@ -27,31 +27,25 @@ public class DeadBindClient implements ClientModInitializer {
 
 		// when world is entered
 		ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> {
-			// list of all the keys we will possibly disable
-			List<KeyMapping> allKeys = List.of(
-				client.options.keyJump,
-				client.options.keyAttack,
-				client.options.keyUse,
-				client.options.keySprint,	
-				client.options.keyShift
-			);
-
-			Random random = new Random();
-			int randomIndex = random.nextInt(allKeys.size());
-			key = allKeys.get(randomIndex);
-			// save the assigned state of the key
-			originalKey = key.getKey();
-			// setting jumpkey to unbound key
-			key.setKey(InputConstants.UNKNOWN);
-
-			// added function to actually apply the mapping correctly
-			KeyMapping.resetMapping();
-
-			key.setDown(false);
+			previousPlayer = client.player;
+			assignKey(client);
 		});
 
 		// checking every tick
 		ClientTickEvents.START_CLIENT_TICK.register(client -> {
+
+			if (client.player == null || previousPlayer == null) return;
+			if (client.player != previousPlayer){
+				boolean died = previousPlayer.isDeadOrDying();
+
+				previousPlayer = client.player;
+				if (died){
+					restoreKey();
+					assignKey(client);
+				}
+			}
+			
+
 			// check if key exists yet
 			if (key == null)
 				return;
@@ -82,4 +76,28 @@ public class DeadBindClient implements ClientModInitializer {
 		originalKey = null;
 	}
 
+
+	private void assignKey(Minecraft client){
+		// list of all the keys we will possibly disable
+		List<KeyMapping> allKeys = List.of(
+			client.options.keyJump,
+			client.options.keyAttack,
+			client.options.keyUse,
+			client.options.keySprint,	
+			client.options.keyShift
+		);
+
+		Random random = new Random();
+		int randomIndex = random.nextInt(allKeys.size());
+		key = allKeys.get(randomIndex);
+		// save the assigned state of the key
+		originalKey = key.getKey();
+		// setting jumpkey to unbound key
+		key.setKey(InputConstants.UNKNOWN);
+
+		// added function to actually apply the mapping correctly
+		KeyMapping.resetMapping();
+
+		key.setDown(false);
+	}
 }
